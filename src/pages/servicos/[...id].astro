@@ -1,0 +1,16 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map(service => ({ params: { id: service.id }, props: { service } }));
+}
+const { service } = Astro.props;
+const { Content } = await render(service);
+const company = await getEntry('business', 'company');
+if (!company) throw new Error('Dados da empresa não encontrados');
+const structuredData = { '@context': 'https://schema.org', '@type': 'Service', name: service.data.title, description: service.data.description, url: new URL(Astro.url.pathname, Astro.site).href, provider: { '@type': 'Organization', name: company.data.name, url: new URL('/', Astro.site).href } };
+---
+<Base title={service.data.title} description={service.data.description} structuredData={structuredData}>
+  <article class="container section prose"><a href="/servicos/">← Todos os serviços</a><h1>{service.data.title}</h1><p class="lead">{service.data.description}</p><Content /></article>
+</Base>

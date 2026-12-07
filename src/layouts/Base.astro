@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import { getEntry } from 'astro:content';
+interface Props { title: string; description: string; structuredData?: Record<string, unknown> }
+const { title, description, structuredData } = Astro.props;
+const company = await getEntry('business', 'company');
+if (!company) throw new Error('Dados da empresa não encontrados');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const organization = { '@context': 'https://schema.org', '@type': 'Organization', name: company.data.name, description: company.data.description, url: new URL('/', Astro.site).href };
+const json = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | {company.data.name}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <script type="application/ld+json" set:html={json(organization)} />
+    {structuredData && <script type="application/ld+json" set:html={json(structuredData)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header"><div class="container header-inner">
+      <a class="brand" href="/">{company.data.name}</a>
+      <nav aria-label="Navegação principal"><a href="/">Início</a><a href="/servicos/">Serviços</a></nav>
+    </div></header>
+    <main id="conteudo"><slot /></main>
+    <footer><div class="container"><p>{company.data.name}</p><p>Conteúdo inicial sujeito a revisão.</p></div></footer>
+  </body>
+</html>

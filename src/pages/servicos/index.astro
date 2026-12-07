@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const services = await getCollection('services');
+---
+<Base title="Serviços" description="Conheça os serviços de tecnologia da M de S Barbieri Soluções Tecnológicas.">
+  <div class="container section"><p class="eyebrow">O que fazemos</p><h1>Serviços</h1><p class="lead">Conheça as áreas de atuação e descubra como podemos apoiar seu projeto.</p><div class="grid">{services.map(service => <article class="card"><h2><a href={`/servicos/${service.id}/`}>{service.data.title}</a></h2><p>{service.data.description}</p></article>)}</div></div>
+</Base>
