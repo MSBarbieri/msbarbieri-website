@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.0.0",
-    "astro": "^5.0.0",
+    "astro": "^7.4.14",
     "yaml": "^2.0.0"
   },
   "devDependencies": {
