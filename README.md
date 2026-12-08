@@ -46,4 +46,4 @@ O `llms.txt` é experimental. Metadados e dados estruturados ajudam a descrever 
 
 ## Publicação no GitHub Pages
 
-O fluxo em `.github/workflows/deploy.yml` verifica, gera e publica o site quando há alterações na branch `main` ou quando executado manualmente. A origem configurada para produção é `https://solucoes.msbarbieri.dev`; se ela mudar, atualize `SITE_URL` no fluxo e o domínio personalizado nas configurações do Pages. O endereço precisa estar configurado no GitHub Pages e no DNS para funcionar; não altere o domínio do site principal.
+O fluxo em `.github/workflows/deploy.yml` verifica, gera e publica o site quando há alterações na branch padrão ou quando executado manualmente. A origem configurada para produção é `https://solucoes.msbarbieri.dev`; se ela mudar, atualize `SITE_URL` no fluxo e o domínio personalizado nas configurações do Pages. O endereço precisa estar configurado no GitHub Pages e no DNS para funcionar; não altere o domínio do site principal.
