@@ -5,8 +5,8 @@ const company = await getEntry('business', 'company');
 if (!company) throw new Error('Dados da empresa não encontrados');
 const services = await getCollection('services');
 ---
-<Base title="Início" description={company.data.description}>
-  <section class="hero"><div class="container"><p class="eyebrow">Tecnologia para o seu negócio</p><h1>Soluções tecnológicas com foco nas suas necessidades.</h1><p class="lead">{company.data.description}</p><a class="button" href="/servicos/">Conheça os serviços <span aria-hidden="true">→</span></a></div></section>
+<Base title="Soluções em tecnologia e infraestrutura de redes" description={company.data.description}>
+  <section class="hero"><div class="container"><p class="eyebrow">Tecnologia para o seu negócio</p><h1>Tecnologia e infraestrutura de redes para o seu projeto.</h1><p class="lead">{company.data.description}</p><a class="button" href="/servicos/">Conheça os serviços <span aria-hidden="true">→</span></a></div></section>
   <section class="container section"><div class="section-heading"><div><p class="eyebrow">Como podemos ajudar</p><h2>Serviços</h2></div><a href="/servicos/">Ver todos os serviços →</a></div><div class="grid">{services.map(service => <article class="card"><h3><a href={`/servicos/${service.id}/`}>{service.data.title}</a></h3><p>{service.data.description}</p></article>)}</div></section>
   <section class="container section about"><p class="eyebrow">Sobre</p><h2>Tecnologia começa com uma boa conversa.</h2><p>Entender o contexto é o primeiro passo para planejar soluções adequadas a cada projeto.</p></section>
 </Base>

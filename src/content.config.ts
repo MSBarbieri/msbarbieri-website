@@ -6,6 +6,8 @@ const business = defineCollection({
   loader: file('src/content/business/business.yaml'),
   schema: z.object({
     name: z.string().min(1),
+    email: z.email().optional(),
+    telephone: z.string().min(1).optional(),
     description: z.string().min(1),
   }),
 });

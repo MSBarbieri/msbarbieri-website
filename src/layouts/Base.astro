@@ -6,7 +6,8 @@ const { title, description, structuredData } = Astro.props;
 const company = await getEntry('business', 'company');
 if (!company) throw new Error('Dados da empresa não encontrados');
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const organization = { '@context': 'https://schema.org', '@type': 'Organization', name: company.data.name, description: company.data.description, url: new URL('/', Astro.site).href };
+const pageTitle = `${title} | ${company.data.name}`;
+const organization = { '@context': 'https://schema.org', '@type': 'Organization', '@id': new URL('/#organizacao', Astro.site).href, name: company.data.name, description: company.data.description, url: new URL('/', Astro.site).href, ...(company.data.email && { email: company.data.email }), ...(company.data.telephone && { telephone: company.data.telephone }) };
 const json = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 <!doctype html>
@@ -14,9 +15,16 @@ const json = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | {company.data.name}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={company.data.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
     <script type="application/ld+json" set:html={json(organization)} />
     {structuredData && <script type="application/ld+json" set:html={json(structuredData)} />}
   </head>
@@ -27,6 +35,6 @@ const json = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
       <nav aria-label="Navegação principal"><a href="/">Início</a><a href="/servicos/">Serviços</a></nav>
     </div></header>
     <main id="conteudo"><slot /></main>
-    <footer><div class="container"><p>{company.data.name}</p><p>Conteúdo inicial sujeito a revisão.</p></div></footer>
+    <footer><div class="container"><p>{company.data.name}</p>{company.data.email && <p>E-mail: <a href={`mailto:${company.data.email}`}>{company.data.email}</a></p>}{company.data.telephone && <p>Telefone: {company.data.telephone}</p>}</div></footer>
   </body>
 </html>

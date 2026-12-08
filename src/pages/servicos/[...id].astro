@@ -9,8 +9,16 @@ const { service } = Astro.props;
 const { Content } = await render(service);
 const company = await getEntry('business', 'company');
 if (!company) throw new Error('Dados da empresa não encontrados');
-const structuredData = { '@context': 'https://schema.org', '@type': 'Service', name: service.data.title, description: service.data.description, url: new URL(Astro.url.pathname, Astro.site).href, provider: { '@type': 'Organization', name: company.data.name, url: new URL('/', Astro.site).href } };
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const structuredData = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Service', name: service.data.title, description: service.data.description, url, provider: { '@id': new URL('/#organizacao', Astro.site).href } },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Serviços', item: new URL('/servicos/', Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: service.data.title, item: url },
+  ] },
+] };
 ---
 <Base title={service.data.title} description={service.data.description} structuredData={structuredData}>
-  <article class="container section prose"><a href="/servicos/">← Todos os serviços</a><h1>{service.data.title}</h1><p class="lead">{service.data.description}</p><Content /></article>
+  <article class="container section prose"><nav aria-label="Caminho da página"><a href="/">Início</a> / <a href="/servicos/">Serviços</a> / <span aria-current="page">{service.data.title}</span></nav><h1>{service.data.title}</h1><p class="lead">{service.data.description}</p><Content /><p><a href="/servicos/">Conheça os outros serviços</a></p></article>
 </Base>

@@ -30,3 +30,16 @@ npm run preview
 Antes de publicar, configure `SITE_URL` com a origem pública real no ambiente de build (por exemplo, `SITE_URL=https://seu-dominio.com npm run build`). O padrão `https://example.com` é apenas um placeholder e aparece nos links canônicos, JSON-LD, sitemap, robots.txt e llms.txt. `.env.example` documenta a variável; o arquivo `.env` não é carregado automaticamente pela configuração, portanto exporte a variável no terminal ou configure-a na plataforma de hospedagem.
 
 Revise os serviços e inclua meios de contato, localização e demais informações apenas quando confirmados. O sitemap é gerado automaticamente pelo Astro. O site é estático e pode ser hospedado em qualquer serviço que sirva o diretório `dist/`.
+
+## SEO e descoberta em mecanismos de busca e IA
+
+As páginas são geradas em HTML, com título e descrição próprios, URLs canônicas, links internos, metadados de compartilhamento e JSON-LD coerente com o conteúdo visível. Os serviços têm navegação de contexto e dados estruturados de serviço e caminho. O arquivo `robots.txt` permite rastreamento e aponta para o sitemap; a hospedagem também precisa permitir acesso aos rastreadores e servir respostas HTTP corretas.
+
+Antes de publicar:
+
+1. Confirme o domínio e configure `SITE_URL` no build. Verifique as URLs geradas no HTML, sitemap, `robots.txt` e `llms.txt`.
+2. Revise nome, descrição e serviços. Acrescente ao YAML da empresa `email` e `telephone` apenas quando confirmados; eles aparecem no rodapé e nos dados estruturados. Não invente endereço, região atendida, experiência, clientes ou depoimentos.
+3. Complete as páginas com informações próprias e verificáveis: escopo real, exemplos de projetos autorizados, limitações, experiência e respostas às dúvidas dos clientes. Priorize clareza e utilidade, sem repetição artificial de palavras-chave.
+4. Depois de publicar, confira as páginas no Search Console e envie o sitemap. Use a inspeção de URL e os testes de dados estruturados para investigar problemas; acompanhe buscas e páginas ao longo do tempo.
+
+O `llms.txt` é experimental. Metadados e dados estruturados ajudam a descrever o site, mas não garantem indexação, posição em resultados ou citações por assistentes de IA.
