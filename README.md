@@ -43,3 +43,7 @@ Antes de publicar:
 4. Depois de publicar, confira as páginas no Search Console e envie o sitemap. Use a inspeção de URL e os testes de dados estruturados para investigar problemas; acompanhe buscas e páginas ao longo do tempo.
 
 O `llms.txt` é experimental. Metadados e dados estruturados ajudam a descrever o site, mas não garantem indexação, posição em resultados ou citações por assistentes de IA.
+
+## Publicação no GitHub Pages
+
+O fluxo em `.github/workflows/deploy.yml` verifica, gera e publica o site quando há alterações na branch `main` ou quando executado manualmente. A origem configurada para produção é `https://solucoes.msbarbieri.dev`; se ela mudar, atualize `SITE_URL` no fluxo e o domínio personalizado nas configurações do Pages. O endereço precisa estar configurado no GitHub Pages e no DNS para funcionar; não altere o domínio do site principal.
