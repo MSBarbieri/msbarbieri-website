@@ -1,33 +1,50 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+import Infrastructure from '../components/Infrastructure.astro';
+
+const services = [
+  ['Migração para nuvem privada', 'Avaliamos os custos e as dependências de cada aplicação na AWS ou no Google Cloud. Planejamos a transição por etapas, com testes e plano de reversão.', 'cloud-privada-openstack/#estudo-de-viabilidade'],
+  ['Implantação de OpenStack e Ceph', 'Dimensionamos servidores, rede e armazenamento. Validamos o projeto em um piloto e implantamos a nuvem no seu datacenter ou em colocation.', 'cloud-privada-openstack/'],
+  ['Suporte e atualizações on-premises', 'Acompanhamos a saúde do ambiente, investigamos incidentes e executamos atualizações em janelas combinadas com sua equipe.', 'operacao-suporte-nuvem-privada/'],
+  ['Gestão de AWS e Google Cloud', 'Revisamos consumo, capacidade e disponibilidade dos serviços que continuam na nuvem pública.', 'operacao-e-otimizacao-cloud/'],
+];
 ---
-<Base title="OpenStack e infraestrutura de TI para empresas" description="Estudo de viabilidade, piloto, implantação e manutenção de OpenStack. Avalie quais cargas da AWS ou do Google Cloud fazem sentido em nuvem privada.">
+<Base title="Consultoria em nuvem privada e infraestrutura on-premises" description="Migração da AWS e do Google Cloud para nuvem privada com OpenStack e Ceph. Implantação, gestão, suporte e atualização de infraestrutura local.">
   <section class="hero">
-    <div class="container">
-      <h1>Nuvem privada com OpenStack para empresas</h1>
-      <p class="lead">Avalie quais cargas da AWS ou do Google Cloud faz sentido mover para uma nuvem privada. Compare custos, dependências e responsabilidades de operação antes de investir.</p>
-      <a class="button" href="/servicos/cloud-privada-openstack/#estudo-de-viabilidade">Conheça o estudo de viabilidade</a>
+    <div class="container stage">
+      <div class="intro">
+        <h1>Nuvem privada e<br/> infraestrutura<br/> on-premises</h1>
+        <p>Projetamos e operamos nuvens privadas com OpenStack e Ceph. Migramos aplicações da AWS e do Google Cloud e cuidamos do suporte e das atualizações do seu ambiente local.</p>
+        <div class="actions">
+          <a class="button" href="https://wa.me/5511976709470">
+            <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a9 9 0 0 1-13 8L3 21l1.4-5A9 9 0 1 1 21 11.6Z"/><path d="M8 12h2m1 0h2m1 0h2"/></svg>
+            Falar com especialista
+          </a>
+          <a class="secondary" href="#servicos">Ver serviços <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+        </div>
+      </div>
+      <Infrastructure />
     </div>
   </section>
-  <section class="container section" aria-labelledby="etapas-openstack">
-    <h2 id="etapas-openstack">Do piloto à manutenção do OpenStack</h2>
-    <div class="grid">
-      <article class="card">
-        <h3>Piloto</h3>
-        <p>Valide rede, armazenamento, provisionamento e recuperação com critérios de aceitação acordados.</p>
-      </article>
-      <article class="card">
-        <h3>Implantação</h3>
-        <p>Implante o OpenStack em infraestrutura própria ou em colocation e prepare o ambiente para receber as cargas selecionadas.</p>
-      </article>
-      <article class="card">
-        <h3>Manutenção</h3>
-        <p>Planeje patches, atualizações, verificações de saúde e suporte com escopo, horários e responsabilidades definidos.</p>
-      </article>
+  <div class="partners">
+    <!-- Technology marks from Simple Icons v11 -->
+    <div class="container technologies">
+      <span><img src="/tech/openstack.svg" alt=""/>openstack</span>
+      <span><img src="/tech/ceph.svg" alt=""/>ceph</span>
+      <img src="/tech/amazonaws.svg" alt="AWS"/>
+      <span><img src="/tech/googlecloud.svg" alt=""/>Google Cloud</span>
     </div>
+  </div>
+  <section id="servicos" class="container section">
+    <div class="section-heading"><h2>Serviços de consultoria</h2><a href="/servicos/">Todos os serviços</a></div>
+    {services.map(([title, description, path]) =>
+      <a class="service" href={'/servicos/' + path}>
+        <h3>{title}</h3><p>{description}</p><span aria-hidden="true">↗</span>
+      </a>)}
   </section>
-  <section class="container section"><div class="section-heading"><div><p class="eyebrow">Como podemos ajudar</p><h2>Serviços</h2></div><a href="/servicos/">Ver todos os serviços →</a></div><div class="grid">{services.map(service => <article class="card"><h3><a href={`/servicos/${service.id}/`}>{service.data.title}</a></h3><p>{service.data.description}</p></article>)}</div></section>
-  <section class="container section about"><p class="eyebrow">Sobre</p><h2>Projetos com operação e manutenção em mente.</h2><p>Começamos pelo que precisa funcionar: disponibilidade, segurança, custos e quem vai operar o ambiente depois da entrega.</p></section>
+  <section class="container section about" id="sobre">
+    <h2>Sobre a MS Barbieri</h2>
+    <p class="lead">Somos uma consultoria de infraestrutura em nuvem. Trabalhamos com sua equipe desde a decisão de onde hospedar cada aplicação até a operação diária de servidores, redes e armazenamento.</p>
+    <a href="/artigos/">Leia nossos guias técnicos</a>
+  </section>
 </Base>

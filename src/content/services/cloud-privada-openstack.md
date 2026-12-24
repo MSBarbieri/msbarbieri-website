@@ -1,8 +1,14 @@
 ---
 order: 5
-title: Nuvem privada com OpenStack
-description: "Avalie sua nuvem privada com OpenStack: estudo de viabilidade, planejamento, implantação e suporte conforme o escopo contratado."
+title: Nuvem privada com OpenStack e Ceph
+description: "Projetamos e implantamos ambientes com OpenStack para computação e rede e Ceph para armazenamento distribuído."
 ---
+
+## Migração da AWS e do Google Cloud
+
+Mapeamos as aplicações, o volume de dados e as dependências de serviços gerenciados. Com sua equipe, decidimos o que migrar para o datacenter e o que manter na nuvem pública.
+
+Na implantação, dimensionamos o cluster Ceph e integramos os volumes ao OpenStack. Antes de transferir as cargas em produção, testamos a restauração dos dados em um piloto e definimos uma janela de mudança e um plano de reversão para cada etapa.
 
 ## Estudo de viabilidade
 

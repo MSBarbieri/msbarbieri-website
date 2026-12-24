@@ -10,6 +10,10 @@ Começamos entendendo o ambiente e as necessidades da operação. Atividades, di
 
 [Converse sobre suporte para sua nuvem privada](https://wa.me/5511976709470?text=Ol%C3%A1%21%20Gostaria%20de%20conversar%20sobre%20suporte%20para%20nuvem%20privada.)
 
+## Atualização de ambientes locais
+
+Revisamos as versões do OpenStack e do Ceph, a compatibilidade entre componentes e a capacidade disponível durante a manutenção. Planejamos as atualizações por etapas, com verificações de saúde do cluster e testes de acesso às máquinas virtuais e aos volumes após cada mudança.
+
 ## Como podemos apoiar
 
 Conforme o ambiente e o contrato, o trabalho pode incluir:
