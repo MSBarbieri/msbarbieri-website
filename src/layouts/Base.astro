@@ -32,7 +32,7 @@ const json = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header"><div class="container header-inner">
       <a class="brand" href="/">{company.data.name}</a>
-      <nav aria-label="Navegação principal"><a href="/">Início</a><a href="/servicos/">Serviços</a></nav>
+      <nav aria-label="Navegação principal"><a href="/">Início</a><a href="/servicos/">Serviços</a><a href="/artigos/">Artigos</a></nav>
     </div></header>
     <main id="conteudo"><slot /></main>
     <footer><div class="container"><p>{company.data.name}</p>{company.data.email && <p>E-mail: <a href={`mailto:${company.data.email}`}>{company.data.email}</a></p>}{company.data.telephone && <p>Telefone: {company.data.telephone}</p>}</div></footer>

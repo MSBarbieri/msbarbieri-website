@@ -1,21 +1,17 @@
 ---
-title: Infraestrutura de redes
-description: Planejamento de redes cabeadas e Wi-Fi para ambientes profissionais, conforme as necessidades de cada projeto.
+order: 30
+title: CPD, colocation e redes corporativas
+description: Implantação de infraestrutura de TI em escritórios e ambientes de colocation, do rack à conectividade com a nuvem.
 ---
 
-## O que envolve uma infraestrutura de redes?
+## CPD e sala de servidores para escritórios
 
-A infraestrutura de redes conecta computadores, pontos de acesso Wi-Fi e outros equipamentos aos serviços de que precisam. O planejamento considera o espaço, a quantidade de dispositivos e as aplicações utilizadas no ambiente.
+Planejamento e implantação de racks, servidores locais, switches, roteadores e cabeamento estruturado. O projeto pode incluir segmentação de rede, documentação e testes de entrega.
 
-## O que avaliar em um projeto
+## Colocation e conectividade híbrida
 
-- **Conectividade cabeada e Wi-Fi:** onde os dispositivos serão usados e quais locais precisam de cobertura.
-- **Organização da rede:** como distribuir equipamentos e conexões de forma compreensível e sustentável.
-- **Segurança e acesso:** quais pessoas e dispositivos precisam acessar cada recurso.
-- **Crescimento:** como acomodar novas necessidades sem depender apenas da instalação inicial.
+Implantação de infraestrutura em instalações de colocation e integração entre o escritório, o CPD e a nuvem. Configuração de VPN site-to-site, roteamento e redundância conforme os requisitos do projeto. Para comparar alternativas, leia [CPD próprio, colocation ou nuvem?](/artigos/cpd-colocation-ou-nuvem/).
 
-O levantamento e o escopo dependem das condições e dos objetivos de cada ambiente. Uma avaliação prévia ajuda a definir quais soluções fazem sentido para o projeto.
+## Suporte e manutenção
 
-## Quando revisar a rede?
-
-Mudanças de espaço, aumento do número de usuários e dificuldades de cobertura são bons momentos para avaliar a infraestrutura existente. Uma rede deve ser analisada no contexto do uso real: a mesma solução não atende necessariamente a todos os ambientes.
+O suporte pode ser contratado com escopo, horários de atendimento e responsabilidades definidos. Serviços de obra civil, climatização e elétrica predial não fazem parte da oferta de infraestrutura de TI.

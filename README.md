@@ -21,6 +21,8 @@ npm run preview
 
 ## Conteúdo e configuração
 
+Para adicionar um artigo, crie um arquivo Markdown em `src/content/articles/` com `title` e `description` no frontmatter. O nome do arquivo define a URL em `/artigos/`. O artigo entra no índice e no sitemap no próximo build.
+
 - `src/content/business/business.yaml`: nome e descrição da organização.
 - `src/content/services/*.md`: serviços, com metadados no frontmatter YAML e corpo em Markdown. Cada arquivo gera uma página em `/servicos/`.
 - `src/content.config.ts`: schemas validados pelo Astro durante a verificação e o build.
@@ -47,3 +49,7 @@ O `llms.txt` é experimental. Metadados e dados estruturados ajudam a descrever 
 ## Publicação no GitHub Pages
 
 O fluxo em `.github/workflows/deploy.yml` verifica, gera e publica o site quando há alterações na branch padrão ou quando executado manualmente. A origem configurada para produção é `https://solucoes.msbarbieri.dev`; se ela mudar, atualize `SITE_URL` no fluxo e o domínio personalizado nas configurações do Pages. O endereço precisa estar configurado no GitHub Pages e no DNS para funcionar; não altere o domínio do site principal.
+
+## Organização dos sites
+
+Consulte a [estrutura dos sites](docs/estrutura-dos-sites.md) para escopo, rotas e cuidados de publicação.

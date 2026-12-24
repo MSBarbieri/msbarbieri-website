@@ -1,12 +1,33 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-const company = await getEntry('business', 'company');
-if (!company) throw new Error('Dados da empresa não encontrados');
-const services = await getCollection('services');
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 ---
-<Base title="Soluções em tecnologia e infraestrutura de redes" description={company.data.description}>
-  <section class="hero"><div class="container"><p class="eyebrow">Tecnologia para o seu negócio</p><h1>Tecnologia e infraestrutura de redes para o seu projeto.</h1><p class="lead">{company.data.description}</p><a class="button" href="/servicos/">Conheça os serviços <span aria-hidden="true">→</span></a></div></section>
+<Base title="OpenStack e infraestrutura de TI para empresas" description="Estudo de viabilidade, piloto, implantação e manutenção de OpenStack. Avalie quais cargas da AWS ou do Google Cloud fazem sentido em nuvem privada.">
+  <section class="hero">
+    <div class="container">
+      <h1>Nuvem privada com OpenStack para empresas</h1>
+      <p class="lead">Avalie quais cargas da AWS ou do Google Cloud faz sentido mover para uma nuvem privada. Compare custos, dependências e responsabilidades de operação antes de investir.</p>
+      <a class="button" href="/servicos/cloud-privada-openstack/#estudo-de-viabilidade">Conheça o estudo de viabilidade</a>
+    </div>
+  </section>
+  <section class="container section" aria-labelledby="etapas-openstack">
+    <h2 id="etapas-openstack">Do piloto à manutenção do OpenStack</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Piloto</h3>
+        <p>Valide rede, armazenamento, provisionamento e recuperação com critérios de aceitação acordados.</p>
+      </article>
+      <article class="card">
+        <h3>Implantação</h3>
+        <p>Implante o OpenStack em infraestrutura própria ou em colocation e prepare o ambiente para receber as cargas selecionadas.</p>
+      </article>
+      <article class="card">
+        <h3>Manutenção</h3>
+        <p>Planeje patches, atualizações, verificações de saúde e suporte com escopo, horários e responsabilidades definidos.</p>
+      </article>
+    </div>
+  </section>
   <section class="container section"><div class="section-heading"><div><p class="eyebrow">Como podemos ajudar</p><h2>Serviços</h2></div><a href="/servicos/">Ver todos os serviços →</a></div><div class="grid">{services.map(service => <article class="card"><h3><a href={`/servicos/${service.id}/`}>{service.data.title}</a></h3><p>{service.data.description}</p></article>)}</div></section>
-  <section class="container section about"><p class="eyebrow">Sobre</p><h2>Tecnologia começa com uma boa conversa.</h2><p>Entender o contexto é o primeiro passo para planejar soluções adequadas a cada projeto.</p></section>
+  <section class="container section about"><p class="eyebrow">Sobre</p><h2>Projetos com operação e manutenção em mente.</h2><p>Começamos pelo que precisa funcionar: disponibilidade, segurança, custos e quem vai operar o ambiente depois da entrega.</p></section>
 </Base>
