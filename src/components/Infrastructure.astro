@@ -1,0 +1,77 @@
+---
+const slots = Array.from({length: 10}, (_, i) => i * 15);
+const routes = [
+  'M225 354l-108 -54H45l-60 -30', 'M212 373l-127 -63H20',
+  'M277 410l-128 64H65l-90 45', 'M300 421l-130 65H90l-85 43',
+  'M426 400l120 60h68l70 35', 'M445 389l120 60h60',
+  'M458 360l130 -65h85', 'M441 350l165 -83h46',
+  'M374 427v50l98 49', 'M192 313l-90 -45v-54l-84 -42',
+  'M462 305l68 -34v-58l104 -52'
+];
+---
+<svg class="infrastructure" viewBox="0 0 640 560" fill="none" aria-hidden="true" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="88" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 0 88 44M0 44 88 0" stroke="#a6c3f6" stroke-width=".8"/>
+      <circle cx="44" cy="22" r="1.6" fill="#759eec"/>
+    </pattern>
+    <radialGradient id="fade"><stop offset=".48" stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="edge"><ellipse cx="326" cy="320" rx="417" ry="285" fill="url(#fade)"/></mask>
+    <linearGradient id="side"><stop stop-color="#6795eb"/><stop offset="1" stop-color="#d8eaff"/></linearGradient>
+    <linearGradient id="steel" x2=".9" y2=".5"><stop stop-color="white"/><stop offset="1" stop-color="#c7deff"/></linearGradient>
+    <linearGradient id="blue" x2=".2" y2="1"><stop stop-color="#62bcff"/><stop offset=".52" stop-color="#2176ff"/><stop offset="1" stop-color="#0643db"/></linearGradient>
+    <linearGradient id="depth"><stop stop-color="#0c43cc"/><stop offset=".5" stop-color="#548eff"/><stop offset=".75" stop-color="#9adfff"/><stop offset="1" stop-color="#2865ec"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+    <marker id="node" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="5" refY="5">
+      <circle cx="5" cy="5" r="4" fill="white" stroke="#357cff" stroke-width="2"/>
+    </marker>
+    <path id="plate" d="M90 368 325 250 560 368 325 486Z"/>
+    <g id="rack" stroke="#5285da" stroke-width="1">
+      <path d="M-5 169 92 120 189 169 92 218Z" fill="#1948a7" opacity=".6" stroke="none" filter="url(#shadow)"/>
+      <path d="M0 0 92 -46 184 0 92 46Z" fill="url(#steel)"/>
+      <path d="M92 46 184 0v165l-92 46Z" fill="url(#side)"/>
+      <g transform="matrix(1 -.5 0 1 92 46)">
+        <rect x="6" y="6" width="80" height="153" rx="2" stroke="#eefaff"/>
+        {Array.from({length:16}, (_,i) => <path d={`M${13+i*2} 123v27`} stroke="#376cc6"/>)}
+        <path d="M11 12h18m-18 4h18" stroke="#fff"/>
+      </g>
+      <g transform="skewY(26.565)">
+        <rect width="92" height="165" fill="url(#steel)"/>
+        <rect x="5" y="5" width="82" height="155" rx="2" fill="#103891"/>
+        {slots.map((y,i) => <g transform={`translate(7 ${8+y})`}>
+          <rect width="78" height="13" rx="1" fill={i%4===0?'#3279f9':'#eaf4ff'} stroke="none"/>
+          <path d="M4 3h43v7H4z" fill="#1a418d" stroke="none"/>
+          <path d="M7 4v5m3-5v5m3-5v5m3-5v5m3-5v5m3-5v5m3-5v5m3-5v5m3-5v5m3-5v5m3-5v5m3-5v5m3-5v5" stroke="#7eafff"/>
+          <circle cx="60" cy="6.5" r="2" fill="#15eafa"/>
+          <circle cx="68" cy="6.5" r="2" fill={i%4===0?'white':'#1756eb'}/>
+        </g>)}
+      </g>
+    </g>
+    <path id="cloud" d="M43 133C-10 129-12 50 39 46C54 -19 149 -15 160 54C218 53 218 133 168 133Z"/>
+  </defs>
+  <g mask="url(#edge)">
+    <rect width="660" height="570" fill="url(#grid)" opacity=".72"/>
+    {routes.map(d => <path d={d} stroke="#4889ff" stroke-width="1.6" marker-mid="url(#node)"/>)}
+  </g>
+  <use href="#plate" y="41" fill="#356ad8" opacity=".38" filter="url(#shadow)"/>
+  <g stroke="#5188e9">
+    <path d="M90 368v26l235 118 235-118v-26Z" fill="url(#side)"/>
+    <use href="#plate" y="19" fill="#1756eb"/>
+    <use href="#plate" y="14" fill="#bffbff"/>
+    <use href="#plate" y="11" fill="url(#depth)"/>
+    <use href="#plate" fill="url(#steel)"/>
+  </g>
+  <use href="#plate" transform="translate(49 56) scale(.85)" fill="#2667e5" opacity=".38" filter="url(#shadow)"/>
+  <use href="#rack" x="130" y="188"/>
+  <use href="#rack" x="336" y="188"/>
+  <use href="#rack" x="233" y="246"/>
+  <g stroke="#2876fc" stroke-dasharray="4 5" stroke-width="2" marker-end="url(#node)">
+    <path d="M222 85v103M428 84v104M325 135v111"/>
+    <path d="M305 131v103M345 131v103" opacity=".55"/>
+  </g>
+  <g transform="translate(209 1) scale(1.08)">
+    {Array.from({length:21}, (_,i) => <use href="#cloud" x={21-i} y={i*.5} fill="url(#depth)" stroke="#518fff" stroke-width=".3"/>)}
+    <use href="#cloud" y="11" fill="url(#blue)" stroke="#d8faff" stroke-width="2"/>
+    <use href="#cloud" transform="translate(6 16) scale(.94 .92)" stroke="#b2e8ff" opacity=".6"/>
+  </g>
+</svg>

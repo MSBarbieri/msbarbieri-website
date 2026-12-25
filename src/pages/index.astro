@@ -1,12 +1,50 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-const company = await getEntry('business', 'company');
-if (!company) throw new Error('Dados da empresa não encontrados');
-const services = await getCollection('services');
+import Infrastructure from '../components/Infrastructure.astro';
+
+const services = [
+  ['Migração para nuvem privada', 'Avaliamos os custos e as dependências de cada aplicação na AWS ou no Google Cloud. Planejamos a transição por etapas, com testes e plano de reversão.', 'cloud-privada-openstack/#estudo-de-viabilidade'],
+  ['Implantação de OpenStack e Ceph', 'Dimensionamos servidores, rede e armazenamento. Validamos o projeto em um piloto e implantamos a nuvem no seu datacenter ou em colocation.', 'cloud-privada-openstack/'],
+  ['Suporte e atualizações on-premises', 'Acompanhamos a saúde do ambiente, investigamos incidentes e executamos atualizações em janelas combinadas com sua equipe.', 'operacao-suporte-nuvem-privada/'],
+  ['Gestão de AWS e Google Cloud', 'Revisamos consumo, capacidade e disponibilidade dos serviços que continuam na nuvem pública.', 'operacao-e-otimizacao-cloud/'],
+];
 ---
-<Base title="Soluções em tecnologia e infraestrutura de redes" description={company.data.description}>
-  <section class="hero"><div class="container"><p class="eyebrow">Tecnologia para o seu negócio</p><h1>Tecnologia e infraestrutura de redes para o seu projeto.</h1><p class="lead">{company.data.description}</p><a class="button" href="/servicos/">Conheça os serviços <span aria-hidden="true">→</span></a></div></section>
-  <section class="container section"><div class="section-heading"><div><p class="eyebrow">Como podemos ajudar</p><h2>Serviços</h2></div><a href="/servicos/">Ver todos os serviços →</a></div><div class="grid">{services.map(service => <article class="card"><h3><a href={`/servicos/${service.id}/`}>{service.data.title}</a></h3><p>{service.data.description}</p></article>)}</div></section>
-  <section class="container section about"><p class="eyebrow">Sobre</p><h2>Tecnologia começa com uma boa conversa.</h2><p>Entender o contexto é o primeiro passo para planejar soluções adequadas a cada projeto.</p></section>
+<Base title="Consultoria em nuvem privada e infraestrutura on-premises" description="Migração da AWS e do Google Cloud para nuvem privada com OpenStack e Ceph. Implantação, gestão, suporte e atualização de infraestrutura local.">
+  <section class="hero">
+    <div class="container stage">
+      <div class="intro">
+        <h1>Nuvem privada e<br/> infraestrutura<br/> on-premises</h1>
+        <p>Projetamos e operamos nuvens privadas com OpenStack e Ceph. Migramos aplicações da AWS e do Google Cloud e cuidamos do suporte e das atualizações do seu ambiente local.</p>
+        <div class="actions">
+          <a class="button" href="https://wa.me/5511976709470">
+            <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a9 9 0 0 1-13 8L3 21l1.4-5A9 9 0 1 1 21 11.6Z"/><path d="M8 12h2m1 0h2m1 0h2"/></svg>
+            Falar com especialista
+          </a>
+          <a class="secondary" href="#servicos">Ver serviços <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+        </div>
+      </div>
+      <Infrastructure />
+    </div>
+  </section>
+  <div class="partners">
+    <!-- Technology marks from Simple Icons v11 -->
+    <div class="container technologies">
+      <span><img src="/tech/openstack.svg" alt=""/>openstack</span>
+      <span><img src="/tech/ceph.svg" alt=""/>ceph</span>
+      <img src="/tech/amazonaws.svg" alt="AWS"/>
+      <span><img src="/tech/googlecloud.svg" alt=""/>Google Cloud</span>
+    </div>
+  </div>
+  <section id="servicos" class="container section">
+    <div class="section-heading"><h2>Serviços de consultoria</h2><a href="/servicos/">Todos os serviços</a></div>
+    {services.map(([title, description, path]) =>
+      <a class="service" href={'/servicos/' + path}>
+        <h3>{title}</h3><p>{description}</p><span aria-hidden="true">↗</span>
+      </a>)}
+  </section>
+  <section class="container section about" id="sobre">
+    <h2>Sobre a MS Barbieri</h2>
+    <p class="lead">Somos uma consultoria de infraestrutura em nuvem. Trabalhamos com sua equipe desde a decisão de onde hospedar cada aplicação até a operação diária de servidores, redes e armazenamento.</p>
+    <a href="/artigos/">Leia nossos guias técnicos</a>
+  </section>
 </Base>

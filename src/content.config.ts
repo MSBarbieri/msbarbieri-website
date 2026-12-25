@@ -15,9 +15,18 @@ const business = defineCollection({
 const services = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
   schema: z.object({
+    order: z.number().int().default(100),
     title: z.string().min(1),
     description: z.string().min(1),
   }),
 });
 
-export const collections = { business, services };
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  schema: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+  }),
+});
+
+export const collections = { articles, business, services };
